@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+    font-family: Arial;
+}
+
+canvas {
+    display: block;
+}
+
+.title {
+    position: absolute;
+    top: 20px;
+    width: 100%;
+    text-align: center;
+    color: #fff;
+    font-size: 24px;
+}
+
+button {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: red;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 22px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="title">For You ❤️</div>
+<canvas id="c"></canvas>
+
+<button onclick="startExperience()">Click me 💌</button>
+
+<div class="message" id="msg"></div>
+
+<!-- 🎵 MUSIC -->
+<audio id="music" preload="auto" loop>
+    <source src="music.mb3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let points = [];
+let stars = [];
+let angle = 0;
+let beat = 0;
+
+// ⭐ نجوم خفيفة
+for (let i = 0; i < 50; i++) {
+    stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 1.5
+    });
+}
+
+// ❤️ قلب خفيف
+for (let i = 0; i < Math.PI * 2; i += 0.04) {
+    let x = 16 * Math.pow(Math.sin(i), 3);
+    let y = -(13 * Math.cos(i) - 5 * Math.cos(2*i) - 2 * Math.cos(3*i) - Math.cos(4*i));
+
+    points.push({ x, y, z: Math.random() });
+}
+
+function draw() {
+    ctx.fillStyle = "black";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // ⭐ النجوم
+    ctx.fillStyle = "white";
+    for (let s of stars) {
+        ctx.fillRect(s.x, s.y, s.size, s.size);
+        s.y += 0.2;
+        if (s.y > canvas.height) s.y = 0;
+    }
+
+    angle += 0.008;
+    beat += 0.05;
+
+    let pulse = 1 + Math.sin(beat) * 0.08;
+
+    for (let p of points) {
+        let x = p.x * Math.cos(angle) - p.z * Math.sin(angle);
+        let z = p.x * Math.sin(angle) + p.z * Math.cos(angle);
+
+        let scale = (15 / (z + 25)) * pulse;
+
+        let px = canvas.width/2 + x * scale * 15;
+        let py = canvas.height/2 + p.y * scale * 15;
+
+        ctx.fillStyle = "rgba(255, 0, 120, 0.8)";
+        ctx.fillRect(px, py, 2, 2);
+    }
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+
+// 💬 typing effect
+const text = `I love you so much ❤️
+You are the LOML 💖👑
+You make my life better 🌍✨`;
+
+let i = 0;
+
+function typeText() {
+    if (i < text.length) {
+        document.getElementById("msg").innerHTML += 
+            text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
+        i++;
+        setTimeout(typeText, 40);
+    }
+}
+
+// 🚀 تشغيل التجربة
+function startExperience() {
+    const music = document.getElementById("music");
+
+    music.currentTime = 0;
+    music.play().catch(() => {});
+
+    typeText();
+}
+</script>
+
+</body>
+</html>
